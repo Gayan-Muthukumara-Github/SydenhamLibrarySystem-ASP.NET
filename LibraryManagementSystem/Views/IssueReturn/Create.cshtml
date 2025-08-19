@@ -1,0 +1,26 @@
+﻿@model LibraryManagementSystem.Models.IssueReturn
+
+@{
+    ViewData["Title"] = "Issue Book";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h3>@ViewData["Title"]</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="form-group mb-3">
+                    <label for="BookID" class="form-label">Select Book</label>
+                    @Html.DropDownListFor(model => model.BookID, (IEnumerable<SelectListItem>)ViewBag.BookList, "Select a Book", new { @class = "form-control" })
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Issue</button>
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Book Reservations";
+}
+
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>@ViewData["Title"]</h3>
+        </div>
+        <div class="card-body">
+            @if (Context.Session.GetString("IsGuest") == "true")
+            {
+                <a asp-action="Create" class="btn btn-success mb-3">Make Reservation</a>
+            }
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">No books found in the system.</div>
+            }
+            else
+            {
+                <table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>Book Title</th>
+            <th>Guest Name</th>
+            <th>Reservation Date</th>
+            @if (Context.Session.GetString("IsGuest") == "true")
+            {
+                <th></th>
+            }
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var reservation in Model)
+        {
+            <tr>
+                <td>@reservation.Book?.Title</td>
+                <td>@reservation.Guest?.Name</td>
+                <td>@reservation.ReservationDate.ToShortDateString()</td>
+                @if (Context.Session.GetString("IsGuest") == "true")
+                {
+                    <td>
+                        <a asp-action="Delete" asp-route-id="@reservation.ReservationID" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                }
+                
+            </tr>
+        }
+    </tbody>
+</table>
+            }
+
+        </div>
+    </div>
+</div>
+

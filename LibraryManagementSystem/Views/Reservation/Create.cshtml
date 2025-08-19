@@ -1,0 +1,36 @@
+﻿@model LibraryManagementSystem.Models.Reservation
+
+@{
+    ViewData["Title"] = "Reserve a Book";
+    var books = ViewBag.Books as List<LibraryManagementSystem.Models.Book>;
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white text-center">
+            <h3>@ViewData["Title"]</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label asp-for="BookID" class="form-label">Select Book</label>
+                    <select asp-for="BookID" class="form-control" asp-items="@(new SelectList(books, "BookID", "Title"))">
+                        <option value="">-- Select Book --</option>
+                    </select>
+                    <span asp-validation-for="BookID" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ReservationDate" class="form-label">Reservation Date</label>
+                    <input asp-for="ReservationDate" class="form-control" type="date" />
+                    <span asp-validation-for="ReservationDate" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Reserve</button>
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

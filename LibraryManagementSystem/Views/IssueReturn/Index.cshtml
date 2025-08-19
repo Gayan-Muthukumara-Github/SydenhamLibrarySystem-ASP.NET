@@ -1,0 +1,56 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.IssueReturn>
+
+@{
+    ViewData["Title"] = "Issued Books";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>@ViewData["Title"]</h3>
+        </div>
+        <div class="card-body">
+
+            <a asp-action="Create" class="btn btn-success mb-3">Issue a Book</a>
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">No books currently issued.</div>
+            }
+            else
+            {
+                <table class="table table-bordered table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Book</th>
+                            <th>Issue Date</th>
+                            <th>Return Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Book.Title</td>
+                                <td>@item.IssueDate.ToShortDateString()</td>
+                                <td>@(item.ReturnDate?.ToShortDateString() ?? "Not Returned")</td>
+                                <td>
+                                    @if (item.ReturnDate == null)
+                                    {
+                                        <a asp-action="Return" asp-route-id="@item.IssueReturnID" class="btn btn-warning btn-sm">Mark as Returned</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-success">Returned</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Message>
+
+@{
+    ViewData["Title"] = "Message List";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>@ViewData["Title"]</h3>
+        </div>
+        <div class="card-body">
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">No messages found.</div>
+            }
+            else
+            {
+                <table class="table table-bordered table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Message</th>
+                            <th>Date & Time</th>
+                            <th>Guest ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var msg in Model)
+                        {
+                            <tr>
+                                <td>@msg.MessageText</td>
+                                <td>@msg.DateTime.ToString("g")</td>
+                                <td>@msg.GuestID</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+

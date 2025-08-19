@@ -1,0 +1,28 @@
+﻿@model LibraryManagementSystem.Models.CD
+
+@{
+    ViewData["Title"] = "CD Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h3>CD Details</h3>
+        </div>
+        <div class="card-body">
+            <h4 class="mb-3">@Model.Title</h4>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-3">Artist</dt>
+                <dd class="col-sm-9">@Model.Artist</dd>
+
+                <dt class="col-sm-3">Available</dt>
+                <dd class="col-sm-9">@(Model.Available ? "Yes" : "No")</dd>
+            </dl>
+            <div class="mt-4 d-flex justify-content-start gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.CDID" class="btn btn-primary">Edit</a>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>
